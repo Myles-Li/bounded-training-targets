@@ -1,0 +1,7 @@
+3900 interpreter comparisons on visible features
+713 CE [False, False, False, False, True, False, True, False]
+verified failure snapshots 308
+13 typeset comparisons checked
+book False 0.316372013092041 0.3163720078210753
+book True 0.42273726463317873 0.42273726273726275
+15-coordinate construction, all inputs checked

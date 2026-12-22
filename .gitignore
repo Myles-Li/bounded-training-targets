@@ -1,0 +1,9 @@
+.lake/
+build-hints/
+__pycache__/
+*.olean
+*.ilean
+*.pyc
+.venv/
+new-*.jsonl
+smoke.jsonl

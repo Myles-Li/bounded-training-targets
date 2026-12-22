@@ -1,0 +1,5 @@
+n=4, no-message maximum=1/2, leaf types=7, restricted kernels=14, strict tests=0
+n=6, no-message maximum=1/5, leaf types=14, restricted kernels=42, strict tests=0
+n=8, no-message maximum=1/7, leaf types=23, restricted kernels=92, strict tests=52
+n=10, no-message maximum=1/9, leaf types=34, restricted kernels=170, strict tests=110
+n=12, no-message maximum=1/11, leaf types=47, restricted kernels=282, strict tests=198

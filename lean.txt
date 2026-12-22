@@ -1,0 +1,28 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Spectrum.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectrum.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Spectrum
+'Hints.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.higher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.globalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.refineSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.harmonics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.positivePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.swapBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.uniformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.centroid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.signGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hints.negativeMax' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hints
+Kernel replay finished.

@@ -1,0 +1,12 @@
+Direct kernel check: 4 63 max error 8.9e-16
+Four rows: 0.5000000000000003 0.8333333333333334
+Direct kernel check: 6 110 max error 2.4e-15
+Six rows, three bits: 0.8666666666666671
+Six-row raw subset maxima: [0, 6, 16, 30, 48, 54, 72, 78, 88, 102, 120, 102, 88, 78, 72, 54, 48, 30, 16, 6, 0]
+Cylinder types: 23731
+Gradient identities passed
+Exact higher eigenvalues: 338250
+100 center at b=n/10 0.1075382 n*center at b=10 10.75382
+1000 center at b=n/10 0.1305876 n*center at b=10 10.92339
+10000 center at b=n/10 0.1347035 n*center at b=10 10.94019
+100000 center at b=n/10 0.1353047 n*center at b=10 10.94187
