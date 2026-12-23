@@ -1,5 +1,5 @@
 name = "bounded_hints"
-version = "1.0.1"
+version = "1.0.2"
 
 [[require]]
 name = "mathlib"

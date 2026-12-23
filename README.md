@@ -15,7 +15,7 @@ The theory assumes a uniform balanced column and an independent uniform permutat
 
 ## Contents
 
-* [English manuscript](paper.pdf), [Typst source](paper.typ), [rate plot](curve.pdf) and [plot generator](figure.py).
+* [English manuscript](paper.pdf), [LaTeX source](paper.tex), [build instructions](BUILD.md), [rate plot](curve.pdf) and [plot generator](figure.py).
 * [Finite checks](checks.py) and [expected output](checks.txt). The exhaustive six-row check is an integer calculation. The direct permutation matrix comparisons are numerical.
 * [Independent swap check](swap_check.py) and [expected output](swap_check.txt). It reconstructs the projectors by applying every transposition to the slice. Exact rational computations cover 600 restricted kernels at even lengths from four to twelve without using the polynomial recurrence. The four-row case includes the no-message exception.
 * [Lean inventory](FORMAL.md), [spectral proof](Spectrum.lean), [finite certificate proof](Hints.lean) and [replay output](lean.txt). The formalization is partial.
@@ -68,17 +68,22 @@ Each run contains final and cut entries. The latter uses the last saved multiple
 
 ## Build the article
 
-Use ReportLab 4.4.9 for the figure and the typst Python wheel 0.15.2 for the manuscript. The figure is included, so only the second command is needed for text changes. These tools may use separate environments. Build in a copy to retain the archived hashes.
+The [LaTeX source](paper.tex) uses the official JMLR preprint style. The PDF is an independent preprint. In a fresh copy, install Tectonic on PATH and use Python 3.11 or later. The plot is included.
 
 ~~~sh
-python -B figure.py
-python -B -c "import typst; typst.compile('paper.typ',output='paper.pdf',ignore_system_fonts=True)"
+python -m pip install -r requirements.txt
+python -B fetch_style.py
+python -B build.py
+python -B check_pdf.py
 ~~~
+
+See [build details](BUILD.md) for the pinned upstream style, its checksum and the optional figure build. The [previous Typst source](paper.typ) is preserved for existing links. Use the [v1.0.1 tree](https://github.com/Myles-Li/bounded-training-targets/tree/v1.0.1) for that source's matching PDF, plot and build procedure.
 
 ## Attribution and licenses
 
-Version 1.0.1, December 2026. The project involved substantial AI assistance in derivations, implementation, checks and writing. Cite *How much can a training target reveal about a hidden permutation?*, version 1.0.1, [original repository](https://github.com/Myles-Li/bounded-training-targets). Retain applicable notices and describe changes. The manuscript omits an author line.
+Version 1.0.2, December 2026. The project involved substantial AI assistance in derivations, implementation, checks and writing. Cite *How much can a training target reveal about a hidden permutation?*, version 1.0.2, [original repository](https://github.com/Myles-Li/bounded-training-targets). Retain applicable notices and describe changes. The manuscript omits an author line.
 
 * Original Python, Lean and shell sources, executable examples, lakefile.toml, lean-toolchain and Git configuration files in the repository root use the [MIT License](LICENSE). Retain its notice.
-* Original article, Typst manuscript, figure, documentation, descriptive text and the original synthetic records and reports where rights apply use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Factual measurements carry no additional restrictions imposed by this project.
-* Third-party publications are linked. Dependencies, tool messages, font resources and their embedded subsets retain their own terms. See [Typst asset notices](https://github.com/typst/typst-assets/blob/main/NOTICE) and [Libertinus](https://github.com/alerque/libertinus). No third-party code, toolchains, datasets or weights are distributed as project software. The manifest is an integrity index.
+* Original article, LaTeX and Typst manuscripts, figure, documentation, descriptive text and the original synthetic records and reports where rights apply use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Factual measurements carry no additional restrictions imposed by this project.
+* The build and PDF checking helpers and blank starter are based on the AI4Math preprint kit. Retain its [MIT notice](STYLE-LICENSE). The official JMLR style is obtained separately from the [pinned upstream source](BUILD.md) and retains its own notices.
+* Third-party publications are linked. Tools, tool messages, dependencies, fonts and embedded subsets retain their own terms. The rate plot embeds a subset of [Bitstream Vera](VERA-LICENSE.txt). For the previous edition see the [Typst asset notices](https://github.com/typst/typst-assets/blob/main/NOTICE) and [Libertinus](https://github.com/alerque/libertinus). No third-party toolchains, datasets or weights are distributed. The manifest is an integrity index.

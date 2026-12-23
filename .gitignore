@@ -7,3 +7,4 @@ __pycache__/
 .venv/
 new-*.jsonl
 smoke.jsonl
+/jmlr2e.sty

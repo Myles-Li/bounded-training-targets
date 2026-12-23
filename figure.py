@@ -2,14 +2,19 @@
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from math import log2
-c=Canvas("curve.pdf",pagesize=(450,168),invariant=1)
+from pathlib import Path
+import reportlab
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+pdfmetrics.registerFont(TTFont("Vera",str(Path(reportlab.__file__).parent/"fonts"/"Vera.ttf")))
+c=Canvas("curve.pdf",pagesize=(450,168),invariant=1,initialFontName="Vera")
 c.setAuthor("")
 c.setTitle("Limiting gain and raw read ceiling")
 ink="#162941"; teal="#00695f"; clay="#b64a2b"
 def line(x,y,u,v,col,w=1):
     c.setStrokeColor(HexColor(col));c.setLineWidth(w);c.line(x,y,u,v)
 def put(x,y,s,color=ink,size=10,center=False):
-    c.setFont("Helvetica",size);c.setFillColor(HexColor(color))
+    c.setFont("Vera",size);c.setFillColor(HexColor(color))
     (c.drawCentredString if center else c.drawString)(x,y,s)
 def entropy(p):
     return 0. if p==0 else -p*log2(p)-(1-p)*log2(1-p)

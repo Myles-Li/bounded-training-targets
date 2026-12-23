@@ -44,7 +44,7 @@ for record in d+t+a:
         count+=1
 print("verified failure snapshots",count)
 # Reconstruct table 2 using integer counts and check typeset digits.
-article=(root/'paper.typ').read_text(encoding="utf-8")
+article=(root/'paper.tex').read_text(encoding="utf-8")
 labels={"raw1":"One value","rel1":"One relative bit","raw2":"Two values",
  "raw3":"Three values","rel3":"Three relative bits","raw4":"Four values",
  "book3":"Eight centroids","line3":"Eight lines","blind":"No hint, products",
@@ -54,7 +54,8 @@ for arm,label in labels.items():
     rows=[x for x in t if x['arm']==arm]
     winner=max(scores,key=scores.get)
     assert len(rows)==6 and all(x['rate']==winner for x in rows)
-    line=next(l for l in article.splitlines() if l.startswith('"'+label+'|')).split('"')[1].split('|')
+    row, = (l for l in article.splitlines() if l.startswith(label + ' & '))
+    line = row.removesuffix(r"\\").strip().split(" & ")
     assert line[1]==("H" if winner==.004 else "L")
     for j,(stage,k,n) in enumerate([('final',2,600),('final',3,3600),('final',6,600),('cut',6,600)]):
         correct=sum(round(n*x[stage]['metrics'][0][k]) for x in rows)
